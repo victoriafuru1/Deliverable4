@@ -85,6 +85,16 @@ class Temperature:
         return Temperature(new_value, unit)
 
 
+    def __repr__(self) -> str:
+        return f"Temperature({float(self._value)}, '{self._unit}')"
+
+
+    def __str__(self) -> str:
+        return f"{self._value:.2f} °{self._unit}"
+
+
+
+
 
 
 
