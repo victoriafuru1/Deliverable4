@@ -69,4 +69,32 @@ def test_round_trip_conversion():
     assert t_stop.unit == "C"
     assert t_stop.value == pytest.approx(35.5, abs=Temperature.tolerance)
     assert t_stop is not t_start
+
+def test_eq_comparisons():
+    assert Temperature(98.6, "F") == Temperature(37.0, "C")
+    assert Temperature(37.0, "C") == Temperature(310.15, "K")
+    assert Temperature(100.0, "C") != Temperature(200.0, "F")
+    assert not Temperature(100.0, "C") == Temperature(200,"F")
+
+def test_ordering_comparisons():
+    cold = Temperature(-5, "C")
+    hot = Temperature(105, "F")
+    assert cold < hot 
+    assert cold <= hot 
+    assert hot > cold 
+    assert hot >= cold 
+    assert not cold > hot 
+
+    temp1 = Temperature(0, "C")
+    temp2 = Temperature(273.15, "K")
+
+    assert temp1 <= temp2
+    assert temp1 >= temp2
+    assert not temp1 < temp2 
+    assert not temp1 > temp2
+
+def test_output_str(): 
+
+
+def test_output_repr():
     
