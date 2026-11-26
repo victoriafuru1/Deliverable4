@@ -42,3 +42,11 @@ class Fraction:
             return NotImplemented
         return self._numerator * other._denominator >= other._numerator * self._denominator
 
+
+    def __repr__(self):
+        return f"Fraction {self._numerator}, {self._denominator}"
+
+    def __str__(self):
+        return f"{self._numerator}/{self._denominator}"
+
+
