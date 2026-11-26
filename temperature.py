@@ -4,7 +4,8 @@ class Temperature:
     valid_units = {"C", "K", "F"}
 
 
-    def __init__(self, value, unit):
+    def __init__(self, value, unit="C"):
+        unit = unit.upper()
 
         if unit not in self.valid_units:
             raise ValueError("Invalid temperature unit")
@@ -67,7 +68,7 @@ class Temperature:
             return float(self._value)
 
     
-    def convert_to(self, target_unit: str) -> Temperature:
+    def convert_to(self, target_unit: str) -> "Temperature":
         unit = target_unit.upper()
 
         if unit not in self.valid_units:
