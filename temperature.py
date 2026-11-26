@@ -66,8 +66,25 @@ class Temperature:
         else:
             return float(self._value)
 
-
     
+    def convert_to(self, target_unit: str) -> Temperature:
+        unit = target_unit.upper()
+
+        if unit not in self.valid_units:
+            raise ValueError("Invalid temperature unit")
+
+        if unit == "C":
+            new_value = self.to_celsius()
+        
+        elif unit == "K":
+            new_value = self.to_kelvin()
+
+        else:
+            new_value = self.to_fahrenheit()
+
+        return Temperature(new_value, unit)
+
+
 
 
 
