@@ -11,4 +11,34 @@ class Fraction:
         self._numerator = numerator 
         self._denominator = denominator
 
+    def __eq__(self, other):
+        if not isinstance(other, Fraction):
+            return NotImplemented
+        return self._numerator * other._denominator == other._numerator * self._denominator
+
+    def __ne__(self, other):
+        if not isinstance(other, Fraction):
+            return NotImplemented
+        return not (self == other)
+
+    def __lt__(self, other):
+        if not isinstance(other, Fraction):
+            return NotImplemented
+        return self._numerator * other._denominator < other._numerator * self._denominator
+
+    def __le__(self, other): 
+        if not isinstance(other, Fraction):
+            return NotImplemented
+        return self._numerator * other._denominator <= other._numerator * self._denominator
+
+
+    def __gt__(self, other):
+        if not isinstance(other, Fraction):
+            return NotImplemented
+        return self._numerator * other._denominator > other._numerator * self._denominator
+
+    def __ge__(self, other):
+        if not isinstance(other, Fraction):
+            return NotImplemented
+        return self._numerator * other._denominator >= other._numerator * self._denominator
 
