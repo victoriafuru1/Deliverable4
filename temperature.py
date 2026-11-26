@@ -93,6 +93,43 @@ class Temperature:
         return f"{self._value:.2f} °{self._unit}"
 
 
+    def __eq__(self, other):
+        if not isinstance(other, Temperature):
+            return NotImplemented
+        return abs(self.to_kelvin() - other.to_kelvin()) < self.tolerance
+
+        
+    def __ne__(self, other):
+        if not isinstance(other, Temperature):
+            return NotImplemented
+        return not (self == other)
+
+        
+    def __lt__(self, other):
+        if not isinstance(other, Temperature):
+            return NotImplemented
+        return self.to_kelvin() < other.to_kelvin() - self.tolerance
+
+        
+    def __le__(self, other):
+        if not isinstance(other, Temperature):
+            return NotImplemented
+        return self < other or self == other
+
+        
+    def __gt__(self, other):
+        if not isinstance(other, Temperature):
+            return NotImplemented
+        return self.to_kelvin() > other.to_kelvin() + self.tolerance
+
+        
+    def __ge__(self, other):
+        if not isinstance(other, Temperature):
+            return NotImplemented
+        return self > other or self == other
+
+
+
 
 
 
