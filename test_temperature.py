@@ -62,3 +62,11 @@ def test_conversions_from_kelvin():
     assert t_boling_water.to_celsius() == pytest.approx(100.0, abs=Temperature.tolerance)
     assert t_boling_water.to_fahrenheit() == pytest.approx(212.0, abs=Temperature.tolerance)
 
+def test_round_trip_conversion():
+    t_start = Temperature(35.5, "C")
+    t_stop = t_start.convert_to("F").convert_to("K").convert_to("C")
+    assert isinstance(t_stop, Temperature)
+    assert t_stop.unit == "C"
+    assert t_stop.value == pytest.approx(35.5, abs=Temperature.tolerance)
+    assert t_stop is not t_start
+    
