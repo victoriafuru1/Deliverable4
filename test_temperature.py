@@ -37,3 +37,28 @@ def test_below_absolute_zero():
 
     with pytest.raises(ValueError):
         Temperature(-300, "C")
+
+def test_conversions_from_celsius():
+    t_absolute_zero = Temperature(-273.15, "C")
+    assert t_absolute_zero.to_kelvin() == pytest.approx(0.0, abs=Temperature.tolerance)
+    assert t_absolute_zero.to_fahrenheit() == pytest.approx(-459.67, abs=Temperature.tolerance)
+
+    c_and_f_crossover_temp = Temperature(-40, "C")
+    assert c_and_f_crossover_temp.to_fahrenheit() == pytest.approx(-40.0, abs=Temperature.tolerance)
+    assert c_and_f_crossover_temp.to_kelvin() == pytest.approx(233.15, abs=Temperature.tolerance)
+
+
+def test_conversions_from_fahrenheit(): 
+    t_freeze = Temperature(32, "F")
+    assert t_freeze.to_celsius() == pytest.approx(0.0 , abs=Temperature.tolerance)
+    assert t_freeze.to_kelvin() == pytest.approx(273.15, abs=Temperature.tolerance)
+
+    t_body = Temperature(98.6, "F")
+    assert t_body.to_celsius() == pytest.approx(37.0, abs=Temperature.tolerance)
+    assert t_body.to_kelvin() == pytest.approx(310.15, abs=Temperature.tolerance)
+
+def test_conversions_from_kelvin():
+    t_boling_water = Temperature(373.15, "K")
+    assert t_boling_water.to_celsius() == pytest.approx(100.0, abs=Temperature.tolerance)
+    assert t_boling_water.to_fahrenheit() == pytest.approx(212.0, abs=Temperature.tolerance)
+
