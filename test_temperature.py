@@ -93,8 +93,25 @@ def test_ordering_comparisons():
     assert not temp1 < temp2 
     assert not temp1 > temp2
 
-def test_output_str(): 
+def test_output_str():
+    t_c = Temperature(30, "C")
+    assert str(t_c) == "30.00 °C"
+
+    t_k = Temperature(45.5, "K")
+    assert str(t_k) == "45.50 °K"
+
+    t_f = Temperature(105.366, "F")
+    assert str(t_f) == "105.37 °F"
+
 
 
 def test_output_repr():
-    
+    t_c = Temperature(100, "C")
+    assert repr(t_c) == "Temperature(100.0, 'C')"
+
+    t_k = Temperature(10, "K")
+    assert repr(t_k) == "Temperature(10.0, 'K')"
+
+    t_f = Temperature(1000, "F")
+    assert repr(t_f) == "Temperature(1000.0, 'F')"
+
