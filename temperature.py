@@ -31,6 +31,44 @@ class Temperature:
     def unit(self):
         return self._unit
 
-def to_celsius(self)-> float: 
+
+    def to_celsius(self) -> float:
+        if self._unit == "K":
+            return float(self._value - 273.15)
+        
+        elif self._unit == "F":
+            return float((self._value -32) * (5/9))
+
+        else:
+            return float(self._value)
+
+
+    def to_fahrenheit(self) -> float:
+                
+        if self._unit == "K":
+            return float((self._value - 273.15) * (5/9) + 32)
+                
+        elif self._unit == "C":
+            return float((self._value * (9/5))+ 32)
+
+        else: 
+            return float(self._value)
+
+
+    def to_kelvin(self) -> float:
+                
+        if self._unit == "C":
+            return float(self._value + 273.15)
+                
+        elif self._unit == "F":
+            return float((self._value -32) * (5/9) + 273.15)
+
+        else:
+            return float(self._value)
+
+
+    
+
+
 
 
