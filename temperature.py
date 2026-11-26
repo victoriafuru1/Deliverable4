@@ -47,7 +47,7 @@ class Temperature:
     def to_fahrenheit(self) -> float:
                 
         if self._unit == "K":
-            return float((self._value - 273.15) * (5/9) + 32)
+            return float((self._value - 273.15) * (9/5) + 32)
                 
         elif self._unit == "C":
             return float((self._value * (9/5))+ 32)
