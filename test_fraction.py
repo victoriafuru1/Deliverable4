@@ -25,3 +25,7 @@ def test_invalid_denominator():
     with pytest.raises(ValueError):
         Fraction(3, 0)
 
+def test_eq_comparisons():
+    assert Fraction(4, 2) == Fraction(2, 1)
+    assert Fraction(-6, 8) == Fraction(-3, 4)
+    assert Fraction(8, 10) != Fraction(4,10)
