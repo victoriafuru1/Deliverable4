@@ -49,4 +49,32 @@ def test_ordering_comparisons():
     assert f1 > f_neg
     assert not f1 < f_neg
 
+def test_repr():
+    f1 = Fraction(100, 5)
+    assert repr(f1) == "Fraction(100, 5)"
 
+    f2 = Fraction(-5, 4)
+    assert repr(f2) == "Fraction(-5, 4)"
+
+
+def test_str():
+    f1 = Fraction(4, 2)
+    assert str(f1) == "4/2"
+
+    f2 = Fraction(-5, 3)
+    assert str(f2) == "-5/3"
+
+def test_mul():
+    f1 = Fraction(1, 2)
+    f2 = Fraction(2, 4)
+    assert f1 * f2 == Fraction(2, 8)
+
+    f3 = Fraction(-4, 3)
+    f4 = Fraction(-2, 1)
+    assert f3 * f4 == Fraction(8, 3)
+
+    f5 = Fraction(0, 2)
+    assert f5 * f4 == Fraction(0, 2)
+
+
+def test_add():
