@@ -1,9 +1,12 @@
 
 class Temperature:
+    """Represent a temperature value in Celsius, Kelvin, or Fahrenheit."""
+
     TOLERANCE: float = 1e-9
     VALID_UNITS: set[str] = {"C", "K", "F"}
 
     def __init__(self, value: float, unit: str = "C") -> None:
+        """Check temperature in Kelvin and check it is not below absolute zero."""
         unit = unit.upper()
 
         if unit not in self.VALID_UNITS:
@@ -25,13 +28,16 @@ class Temperature:
 
     @property
     def value(self) -> float:
+        """Return the temperature value."""
         return self._value
 
     @property
     def unit(self) -> str:
+        """Return the temperature unit ('C', 'K', or 'F')."""
         return self._unit
 
     def to_celsius(self) -> float:
+        """Return the temperature converted to Celsius."""
         if self._unit == "K":
             return float(self._value - 273.15)
         elif self._unit == "F":
@@ -40,22 +46,25 @@ class Temperature:
             return float(self._value)
 
     def to_fahrenheit(self) -> float:
+        """Return the temperature converted to Fahrenheit."""
         if self._unit == "K":
             return float((self._value - 273.15) * (9 / 5) + 32)
         elif self._unit == "C":
-            return float((self._value * (9 / 5))+ 32)
+            return float((self._value * (9 / 5)) + 32)
         else:
             return float(self._value)
 
     def to_kelvin(self) -> float:
+        """Return the temperature converted to Kelvin."""
         if self._unit == "C":
             return float(self._value + 273.15)
         elif self._unit == "F":
-            return float((self._value -32) * (5/9) + 273.15)
+            return float((self._value - 32) * (5 / 9) + 273.15)
         else:
             return float(self._value)
     
     def convert_to(self, target_unit: str) -> "Temperature":
+        """Return a new Temperature converted to target_unit."""
         unit = target_unit.upper()
 
         if unit not in self.VALID_UNITS:
