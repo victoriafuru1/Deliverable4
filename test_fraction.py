@@ -72,9 +72,26 @@ def test_mul():
     f3 = Fraction(-4, 3)
     f4 = Fraction(-2, 1)
     assert f3 * f4 == Fraction(8, 3)
+    assert f1 * f3 == Fraction(-4, 6)
 
     f5 = Fraction(0, 2)
     assert f5 * f4 == Fraction(0, 2)
 
+    with pytest.raises(TypeError):
+        f1 * 2
+
 
 def test_add():
+    f1 = Fraction(1, 2)
+    f2 = Fraction(3, 2)
+    assert f1 + f2 == Fraction(4, 2)
+    assert f1 + Fraction(0,2) == Fraction(1, 2)
+
+    f3 = Fraction(5, 3)
+    assert f1 + f3 == Fraction(13, 6)
+
+    f4 = Fraction(-2, 2)
+    assert f1 + f4 == Fraction(-1, 2)
+
+    with pytest.raises(TypeError):
+        f1 + 1 
