@@ -29,3 +29,24 @@ def test_eq_comparisons():
     assert Fraction(4, 2) == Fraction(2, 1)
     assert Fraction(-6, 8) == Fraction(-3, 4)
     assert Fraction(8, 10) != Fraction(4,10)
+    assert not (Fraction(8, 10) == Fraction(4, 10))
+
+def test_ordering_comparisons():
+    bigger = Fraction(20, 1)
+    smaller = Fraction(5, 2)
+    assert smaller < bigger 
+    assert smaller <= bigger 
+    assert bigger > smaller 
+    assert bigger >= smaller 
+    assert not smaller > bigger 
+
+    f1 = Fraction(1, 2)
+    f2 = Fraction(2, 4)
+    assert f1 <= f2
+    assert f1 >= f2
+
+    f_neg = Fraction(-2,4)
+    assert f1 > f_neg
+    assert not f1 < f_neg
+
+
